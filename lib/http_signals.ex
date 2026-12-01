@@ -35,15 +35,15 @@ defmodule HTTPSignals do
     repo().insert!(__MODULE__.HTTPSignal.new_changeset(%__MODULE__.HTTPSignal{}, attributes))
   end
 
-  def update_with_postprocessing(%__MODULE__.HTTPSignal{} = http_signal, body) do
+  def update_with_postprocessing(%__MODULE__.HTTPSignal{} = http_signal, request) do
     repo().update(
-      __MODULE__.HTTPSignal.postprocess_request_changeset(http_signal, %{request: %{body: body}})
+      __MODULE__.HTTPSignal.postprocess_request_changeset(http_signal, %{request: request})
     )
   end
 
-  def update_with_postprocessing!(%__MODULE__.HTTPSignal{} = http_signal, body) do
+  def update_with_postprocessing!(%__MODULE__.HTTPSignal{} = http_signal, request) do
     repo().update!(
-      __MODULE__.HTTPSignal.postprocess_request_changeset(http_signal, %{request: %{body: body}})
+      __MODULE__.HTTPSignal.postprocess_request_changeset(http_signal, %{request: request})
     )
   end
 
