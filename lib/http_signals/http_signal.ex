@@ -43,7 +43,7 @@ defmodule HTTPSignals.HTTPSignal do
     timestamps()
   end
 
-  def changeset(record, attributes) do
+  def new_changeset(record, attributes) do
     record
     |> Ecto.Changeset.cast(attributes, [
       :service,

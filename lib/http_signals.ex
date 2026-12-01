@@ -2,10 +2,6 @@ defmodule HTTPSignals do
   @moduledoc """
   Documentation for `HTTPSignals`.
   """
-
-  @doc """
-  Hello world.
-  """
   def current_stacktrace() do
     {:current_stacktrace, stacktrace} = Process.info(self(), :current_stacktrace)
 
@@ -23,22 +19,44 @@ defmodule HTTPSignals do
     end
   end
 
-  def get_http_signal(id) do
+  def get(id) do
     repo().get(__MODULE__.HTTPSignal, id)
   end
 
-  def create_http_signal(attributes) do
-    repo().insert(__MODULE__.HTTPSignal.changeset(%__MODULE__.HTTPSignal{}, attributes))
+  def get!(id) do
+    repo().get!(__MODULE__.HTTPSignal, id)
   end
 
-  def update_http_signal_with_postprocessing(%__MODULE__.HTTPSignal{} = http_signal, body) do
+  def create(attributes) do
+    repo().insert(__MODULE__.HTTPSignal.new_changeset(%__MODULE__.HTTPSignal{}, attributes))
+  end
+
+  def create!(attributes) do
+    repo().insert!(__MODULE__.HTTPSignal.new_changeset(%__MODULE__.HTTPSignal{}, attributes))
+  end
+
+  def update_with_postprocessing(%__MODULE__.HTTPSignal{} = http_signal, body) do
     repo().update(
       __MODULE__.HTTPSignal.postprocess_request_changeset(http_signal, %{request: %{body: body}})
     )
   end
 
-  def update_http_signal_with_response(http_signal, response) do
+  def update_with_postprocessing!(%__MODULE__.HTTPSignal{} = http_signal, body) do
+    repo().update!(
+      __MODULE__.HTTPSignal.postprocess_request_changeset(http_signal, %{request: %{body: body}})
+    )
+  end
+
+  def update_with_response(http_signal, response) do
     repo().update(
+      __MODULE__.HTTPSignal.with_response_changeset(http_signal, %{
+        response: response
+      })
+    )
+  end
+
+  def update_with_response!(http_signal, response) do
+    repo().update!(
       __MODULE__.HTTPSignal.with_response_changeset(http_signal, %{
         response: response
       })

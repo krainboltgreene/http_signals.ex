@@ -29,7 +29,7 @@ defmodule HTTPSignals.OutboundRecorder do
 
     try do
       supress_logging(fn ->
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           context_id: Ecto.UUID.generate(),
           service: service_name,
           source: :us,
@@ -77,8 +77,8 @@ defmodule HTTPSignals.OutboundRecorder do
     if http_signal_id do
       try do
         supress_logging(fn ->
-          HTTPSignals.update_http_signal_with_postprocessing(
-            HTTPSignals.get_http_signal(http_signal_id),
+          HTTPSignals.update_with_postprocessing(
+            HTTPSignals.get(http_signal_id),
             body(request.body)
           )
         end)
@@ -114,8 +114,8 @@ defmodule HTTPSignals.OutboundRecorder do
       response =
         try do
           supress_logging(fn ->
-            HTTPSignals.update_http_signal_with_response(
-              HTTPSignals.get_http_signal(http_signal_id),
+            HTTPSignals.update_with_response(
+              HTTPSignals.get(http_signal_id),
               %{
                 status: response.status,
                 headers: response.headers,
@@ -157,8 +157,8 @@ defmodule HTTPSignals.OutboundRecorder do
       response =
         try do
           supress_logging(fn ->
-            HTTPSignals.update_http_signal_with_postprocessing(
-              HTTPSignals.get_http_signal(http_signal_id),
+            HTTPSignals.update_with_postprocessing(
+              HTTPSignals.get(http_signal_id),
               response.body
             )
           end)

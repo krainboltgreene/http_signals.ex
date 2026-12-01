@@ -10,7 +10,7 @@ defmodule HTTPSignals.MixProject do
         links: %{"GitHub" => "https://github.com/krainboltgreene/http_signals.ex"},
         licenses: ["LicenseRef-Hippocratic-3.0-core"]
       },
-      version: "1.0.0",
+      version: "2.0.0",
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,

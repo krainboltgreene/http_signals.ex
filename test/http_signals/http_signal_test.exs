@@ -5,7 +5,7 @@ defmodule HTTPSignals.HTTPSignalTest do
   describe "casting remote_ip" do
     test "when given a map" do
       {:ok, http_signal} =
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           service: "edge",
           context_id: Ecto.UUID.generate(),
           source: :them,
@@ -35,7 +35,7 @@ defmodule HTTPSignals.HTTPSignalTest do
   describe "with a list of arrays as headers" do
     test "correctly casts headers" do
       {:ok, %{id: id}} =
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           service: "edge",
           context_id: Ecto.UUID.generate(),
           source: :them,
@@ -54,7 +54,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           }
         })
 
-      http_signal = HTTPSignals.get_http_signal(id)
+      http_signal = HTTPSignals.get(id)
 
       assert match?(
                %HTTPSignals.HTTPSignal{
@@ -74,7 +74,7 @@ defmodule HTTPSignals.HTTPSignalTest do
   describe "with a list of tuples as headers" do
     test "correctly casts headers" do
       {:ok, %{id: id}} =
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           service: "edge",
           context_id: Ecto.UUID.generate(),
           source: :them,
@@ -93,7 +93,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           }
         })
 
-      http_signal = HTTPSignals.get_http_signal(id)
+      http_signal = HTTPSignals.get(id)
 
       assert match?(
                %HTTPSignals.HTTPSignal{
@@ -113,7 +113,7 @@ defmodule HTTPSignals.HTTPSignalTest do
   describe "with a map as headers" do
     test "correctly casts headers" do
       {:ok, %{id: id}} =
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           service: "edge",
           context_id: Ecto.UUID.generate(),
           source: :them,
@@ -132,7 +132,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           }
         })
 
-      http_signal = HTTPSignals.get_http_signal(id)
+      http_signal = HTTPSignals.get(id)
 
       assert match?(
                %HTTPSignals.HTTPSignal{
@@ -152,7 +152,7 @@ defmodule HTTPSignals.HTTPSignalTest do
   describe "recording inbound request" do
     test "requires a stacktrace when creating a http signal" do
       assert {:error, changeset} =
-               HTTPSignals.create_http_signal(%{
+               HTTPSignals.create(%{
                  service: "edge",
                  context_id: Ecto.UUID.generate(),
                  source: :us,
@@ -175,7 +175,7 @@ defmodule HTTPSignals.HTTPSignalTest do
 
     test "stores a nxdomain error" do
       {:ok, http_signal} =
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           service: "edge",
           context_id: Ecto.UUID.generate(),
           source: :us,
@@ -203,7 +203,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           )
         )
 
-      http_signal = HTTPSignals.get_http_signal(http_signal.id)
+      http_signal = HTTPSignals.get(http_signal.id)
 
       assert http_signal
              ~> struct_like(HTTPSignals.HTTPSignal,
@@ -219,7 +219,7 @@ defmodule HTTPSignals.HTTPSignalTest do
       stacktrace = HTTPSignals.current_stacktrace()
 
       {:ok, http_signal} =
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           service: "edge",
           context_id: Ecto.UUID.generate(),
           source: :us,
@@ -250,7 +250,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           }
         })
 
-      http_signal = HTTPSignals.get_http_signal(http_signal.id)
+      http_signal = HTTPSignals.get(http_signal.id)
 
       assert http_signal
              ~> struct_like(HTTPSignals.HTTPSignal,
@@ -289,7 +289,7 @@ defmodule HTTPSignals.HTTPSignalTest do
 
     test "correctly stores when done piecemeal" do
       {:ok, http_signal} =
-        HTTPSignals.create_http_signal(%{
+        HTTPSignals.create(%{
           service: "edge",
           context_id: Ecto.UUID.generate(),
           source: :us,
@@ -309,7 +309,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           }
         })
 
-      http_signal = HTTPSignals.get_http_signal(http_signal.id)
+      http_signal = HTTPSignals.get(http_signal.id)
 
       assert http_signal
              ~> struct_like(HTTPSignals.HTTPSignal,
@@ -341,7 +341,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           )
         )
 
-      http_signal = HTTPSignals.get_http_signal(http_signal.id)
+      http_signal = HTTPSignals.get(http_signal.id)
 
       assert http_signal
              ~> struct_like(HTTPSignals.HTTPSignal,
@@ -384,7 +384,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           )
         )
 
-      http_signal = HTTPSignals.get_http_signal(http_signal.id)
+      http_signal = HTTPSignals.get(http_signal.id)
 
       assert http_signal
              ~> struct_like(HTTPSignals.HTTPSignal,
@@ -426,7 +426,7 @@ defmodule HTTPSignals.HTTPSignalTest do
           )
         )
 
-      http_signal = HTTPSignals.get_http_signal(http_signal.id)
+      http_signal = HTTPSignals.get(http_signal.id)
 
       assert http_signal
              ~> struct_like(HTTPSignals.HTTPSignal,
